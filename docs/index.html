@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WikiPulse — what the world is reading, right now</title>
+    <meta
+      name="description"
+      content="A live pulse of what the world is reading: today's most-read Wikipedia articles with 7-day sparklines, 30-day view history, Hindi and English trending side by side, On-this-day history, and the fastest climbers. Data: Wikimedia Pageviews API."
+    />
+    <script type="module" crossorigin src="./assets/index-CInhtOmB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bs2-ybBj.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="nav">
+        <div class="logo">Wiki<span>Pulse</span></div>
+        <div class="nav-meta">
+          Live reading data ·
+          <a href="https://wikimedia.org/api/rest_v1/" target="_blank" rel="noopener">Wikimedia Pageviews API</a>
+          · <a href="https://github.com/judd69/wikipulse" target="_blank" rel="noopener">github.com/judd69/wikipulse</a>
+        </div>
+      </header>
+
+      <section class="hero">
+        <h1>What the world is <em>reading</em>, right now.</h1>
+        <p>
+          Wikipedia is the world's most-read reference work. WikiPulse turns its
+          trending list into something you can explore — today's most-read articles,
+          what's climbing, and what happened on this day in history.
+          <strong>No account, no sign-up — just the pulse.</strong>
+        </p>
+        <div class="hero-card" id="hero-card">
+          <div class="loading">Loading today's most-read article…</div>
+        </div>
+      </section>
+
+      <div id="banner-slot"></div>
+
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Trending list">
+          <button id="view-top" class="active blue" type="button">Top 50</button>
+          <button id="view-movers" type="button">Movers</button>
+          <button id="view-search" type="button">Search</button>
+        </div>
+        <div class="seg" role="group" aria-label="Language">
+          <button id="lang-en" class="active" type="button">English</button>
+          <button id="lang-hi" type="button">हिन्दी</button>
+          <button id="lang-both" type="button">Both</button>
+        </div>
+        <span class="spacer"></span>
+        <label class="date-row" for="date-picker">Date
+          <input type="date" id="date-picker" />
+        </label>
+        <button id="refresh-btn" class="btn primary" type="button">Refresh now</button>
+        <span id="refresh-status" class="refresh-status">—</span>
+      </div>
+
+      <main>
+        <div id="view-top-panel">
+          <div class="grid">
+            <section class="card" aria-label="Ranked articles">
+              <div class="card-head">
+                <span class="chip blue">Ranked · live</span>
+                <h2 id="table-title">Today's most-read English articles</h2>
+                <p id="table-sub">Top 50 by pageviews. Click any article for its 30-day view history.</p>
+              </div>
+              <div id="table-slot"><div class="loading">Fetching the top list…</div></div>
+            </section>
+
+            <aside class="card detail" aria-label="Article detail">
+              <div class="card-head">
+                <span class="chip blue">Detail</span>
+                <h2>Article detail</h2>
+                <p>30-day view history, first paragraph and thumbnail from Wikipedia.</p>
+              </div>
+              <div class="detail-body" id="detail-slot">
+                <div class="loading">Select an article to see its story…</div>
+              </div>
+            </aside>
+          </div>
+
+          <section class="section" id="hindi-section">
+            <div class="card">
+              <div class="card-head">
+                <span class="chip warm">India angle</span>
+                <h2>हिन्दी में क्या पढ़ा जा रहा है — what India is reading</h2>
+                <p id="hindi-sub">Today's most-read Hindi Wikipedia articles, next to the English list.</p>
+              </div>
+              <div id="hindi-slot"><div class="loading">Fetching the Hindi top list…</div></div>
+            </div>
+          </section>
+        </div>
+
+        <div id="view-movers-panel" hidden>
+          <section class="card">
+            <div class="card-head">
+              <span class="chip green">Movers</span>
+              <h2>Climbing fastest</h2>
+              <p id="movers-sub">Articles in today's top 100 that gained at least 10 ranks since yesterday — or entered the top 100 from outside the top 1000.</p>
+            </div>
+            <div id="movers-slot"><div class="loading">Comparing today with yesterday…</div></div>
+          </section>
+        </div>
+
+        <div id="view-search-panel" hidden>
+          <section class="card">
+            <div class="card-head">
+              <span class="chip blue">Search</span>
+              <h2>Any article, last 30 days</h2>
+              <p>Daily views for any Wikipedia article — try your favourite topic, your hometown, or a film you just watched.</p>
+            </div>
+            <div class="search-result">
+              <div class="search-row">
+                <input type="text" id="search-input" placeholder="e.g. Ramayana: Part 1" aria-label="Article title" />
+                <button id="search-btn" class="btn primary" type="button">Show views</button>
+              </div>
+              <div id="search-slot" style="margin-top: 20px;"></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="section" id="otd-section">
+          <h2>On this day</h2>
+          <p class="lede">What happened on this date in history — events, births, deaths and holidays, from Wikipedia's On-this-day feed.</p>
+          <div class="card">
+            <div class="card-head">
+              <span class="chip warm">History</span>
+              <h2 id="otd-title">2 December in history</h2>
+              <p id="otd-sub">Selected highlights from the Wikimedia feed.</p>
+            </div>
+            <div class="otd-tabs" role="group" aria-label="On this day category">
+              <button data-otd="selected" class="active" type="button">Highlights</button>
+              <button data-otd="events" type="button">Events</button>
+              <button data-otd="births" type="button">Births</button>
+              <button data-otd="deaths" type="button">Deaths</button>
+              <button data-otd="holidays" type="button">Holidays</button>
+            </div>
+            <div id="otd-slot"><div class="loading">Fetching today's history…</div></div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p><b>Honest data.</b> Pageviews are Wikimedia's counted views — they include some automated traffic, so treat small differences as noise, not signal. The most recent 1–2 days of data lag behind real time: if a date has no data yet, WikiPulse shows the newest available date and says so.</p>
+        <p>Sources: <a href="https://wikimedia.org/api/rest_v1/" target="_blank" rel="noopener">Wikimedia Pageviews API</a> · <a href="https://api.wikimedia.org/wiki/Feed_API" target="_blank" rel="noopener">Wikimedia Feed API (On this day)</a> · <a href="https://en.wikipedia.org/api/rest_v1/" target="_blank" rel="noopener">Wikipedia REST summary API</a>. Article text and thumbnails are from Wikipedia (CC BY-SA). Built by <a href="https://github.com/judd69/wikipulse" target="_blank" rel="noopener">WikiPulse</a> — TypeScript + Vite, zero runtime dependencies.</p>
+        <p>Share this view: copy the URL — the date is in the address bar (<code>?date=YYYY-MM-DD</code>).</p>
+      </footer>
+    </div>
+  </body>
+</html>
